@@ -15,10 +15,23 @@
     .ring-transition {
       transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
     }
+
+    body { background: radial-gradient(ellipse at 50% -20%, #e0e7ff 0%, #f8fafc 48%, #f1f5f9 100%); }
+    header { padding: .75rem 0 1.25rem; }
+    section.rounded-2xl { border-color: #e2e8f0 !important; background: rgba(255,255,255,.9) !important; box-shadow: 0 18px 50px rgba(15,23,42,.06) !important; backdrop-filter: blur(12px); }
+    #timeDisplay { letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+    #startPauseBtn { background-image: linear-gradient(135deg,#6366f1,#4f46e5); box-shadow: 0 12px 24px rgba(79,70,229,.22); }
+    #startPauseBtn:hover { filter: brightness(1.06); }
+    .mode-btn { min-height: 42px; }
+    #taskInput, #focusMinutesInput, #shortMinutesInput, #longMinutesInput { background: #f8fafc !important; color: #0f172a !important; }
+    #taskInput::placeholder { color: #94a3b8; }
+    #taskList li { box-shadow: 0 2px 8px rgba(15,23,42,.025); }
+    kbd { background: #fff !important; color: #475569 !important; border-color: #e2e8f0 !important; }
+    @media (max-width: 767px) { header { align-items: flex-start; flex-wrap: wrap; } }
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30">
-  <div class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500/30">
+  <div class="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-12">
     <!-- Header -->
     <header class="mb-6 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
@@ -30,8 +43,8 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-semibold tracking-tight text-white">PulseFocus</h1>
-          <p class="text-xs text-slate-400">Pomodoro &amp; task queue</p>
+          <h1 class="text-lg font-semibold tracking-tight text-slate-900">PulseFocus</h1>
+          <p class="text-xs text-slate-500">MAKE TIME FOR WHAT MATTERS</p>
         </div>
       </div>
 
@@ -39,7 +52,7 @@
         <button
           id="soundToggleBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
           title="Toggle completion chime"
         >
           <span id="soundIcon">🔔</span>
@@ -48,7 +61,7 @@
         <button
           id="settingsBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
         >
           ⚙️ <span>Durations</span>
         </button>
@@ -58,9 +71,9 @@
     <!-- Main Grid -->
     <div class="grid gap-6 md:grid-cols-12">
       <!-- Timer Card -->
-      <section class="md:col-span-7 rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+      <section class="md:col-span-7 rounded-2xl border border-slate-200/90 bg-white/70 p-5 sm:p-6 shadow-xl">
         <!-- Mode Switcher -->
-        <div class="mb-6 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-950/80 p-1 ring-1 ring-slate-800">
+        <div class="mb-6 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-50/80 p-1 ring-1 ring-slate-200">
           <button
             type="button"
             data-mode="focus"
@@ -112,10 +125,10 @@
             <span id="modeBadge" class="mb-1 text-xs font-medium uppercase tracking-widest text-indigo-400">
               Focus
             </span>
-            <div id="timeDisplay" class="text-5xl font-bold tracking-tight tabular-nums text-white sm:text-6xl">
+            <div id="timeDisplay" class="text-5xl font-bold tracking-tight tabular-nums text-slate-900 sm:text-6xl">
               25:00
             </div>
-            <p id="activeTaskLabel" class="mt-2 max-w-[170px] truncate text-xs text-slate-400">
+            <p id="activeTaskLabel" class="mt-2 max-w-[170px] truncate text-xs text-slate-500">
               No active task selected
             </p>
           </div>
@@ -126,7 +139,7 @@
           <button
             id="resetBtn"
             type="button"
-            class="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+            class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             title="Reset timer (R)"
           >
             Reset
@@ -134,7 +147,7 @@
           <button
             id="startPauseBtn"
             type="button"
-            class="min-w-[128px] rounded-xl bg-indigo-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 active:scale-[0.98]"
+            class="min-w-[128px] rounded-xl bg-indigo-500 px-6 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 active:scale-[0.98]"
             title="Start or pause (Space)"
           >
             Start
@@ -142,7 +155,7 @@
           <button
             id="skipBtn"
             type="button"
-            class="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white"
+            class="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
             title="Skip to next phase"
           >
             Skip
@@ -150,23 +163,23 @@
         </div>
 
         <!-- Session Stats -->
-        <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-800/80 pt-4 text-center">
-          <div class="rounded-xl bg-slate-950/50 p-2.5">
-            <div id="sessionsCount" class="text-lg font-semibold text-white tabular-nums">0</div>
-            <div class="text-xs text-slate-400">Focus sessions</div>
+        <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-200/80 pt-4 text-center">
+          <div class="rounded-xl bg-slate-50/50 p-2.5">
+            <div id="sessionsCount" class="text-lg font-semibold text-slate-900 tabular-nums">0</div>
+            <div class="text-xs text-slate-500">Focus sessions</div>
           </div>
-          <div class="rounded-xl bg-slate-950/50 p-2.5">
-            <div id="minutesCount" class="text-lg font-semibold text-white tabular-nums">0m</div>
-            <div class="text-xs text-slate-400">Focused time</div>
+          <div class="rounded-xl bg-slate-50/50 p-2.5">
+            <div id="minutesCount" class="text-lg font-semibold text-slate-900 tabular-nums">0m</div>
+            <div class="text-xs text-slate-500">Focused time</div>
           </div>
         </div>
       </section>
 
       <!-- Task Queue Card -->
-      <section class="md:col-span-5 flex flex-col rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-xl">
+      <section class="md:col-span-5 flex flex-col rounded-2xl border border-slate-200/90 bg-white/70 p-5 shadow-xl">
         <div class="mb-4 flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-white">Task Queue</h2>
-          <span id="taskCounter" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">
+          <h2 class="text-sm font-semibold text-slate-900">Your tasks</h2>
+          <span id="taskCounter" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
             0 / 0
           </span>
         </div>
@@ -177,11 +190,11 @@
             type="text"
             maxlength="80"
             placeholder="Add a task to focus on..."
-            class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition focus:border-indigo-500"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-500 outline-none transition focus:border-indigo-500"
           />
           <button
             type="submit"
-            class="shrink-0 rounded-xl bg-slate-800 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+            class="shrink-0 rounded-xl bg-slate-100 px-3.5 py-2 text-sm font-medium text-slate-900 transition hover:bg-indigo-500"
           >
             Add
           </button>
@@ -189,12 +202,12 @@
 
         <ul id="taskList" class="flex-1 space-y-2 overflow-y-auto max-h-[300px] pr-1"></ul>
 
-        <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-          <span>Click a task to focus it</span>
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200/80 pt-3 text-xs text-slate-500">
+          <span>Select a task to link it to your session</span>
           <button
             id="clearCompletedBtn"
             type="button"
-            class="text-slate-400 transition hover:text-rose-400"
+            class="text-slate-500 transition hover:text-rose-400"
           >
             Clear done
           </button>
@@ -203,42 +216,42 @@
     </div>
 
     <!-- Keyboard hint -->
-    <p class="mt-5 text-center text-xs text-slate-500">
-      Shortcuts: <kbd class="rounded bg-slate-900 px-1.5 py-0.5 text-slate-300 ring-1 ring-slate-800">Space</kbd> Start/Pause ·
-      <kbd class="rounded bg-slate-900 px-1.5 py-0.5 text-slate-300 ring-1 ring-slate-800">R</kbd> Reset
+    <p class="mt-5 text-center text-xs text-slate-400">
+      POWER SHORTCUTS: <kbd class="rounded bg-white px-1.5 py-0.5 text-slate-600 ring-1 ring-slate-200">Space</kbd> Start/Pause ·
+      <kbd class="rounded bg-white px-1.5 py-0.5 text-slate-600 ring-1 ring-slate-200">R</kbd> Reset
     </p>
   </div>
 
   <!-- Settings Modal -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-50/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
       <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-base font-semibold text-white">Timer Durations (minutes)</h3>
-        <button id="closeSettingsBtn" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
+        <h3 class="text-base font-semibold text-slate-900">Timer Durations (minutes)</h3>
+        <button id="closeSettingsBtn" type="button" class="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900">✕</button>
       </div>
       <form id="settingsForm" class="space-y-3">
         <div>
-          <label for="focusMinutesInput" class="mb-1 block text-xs font-medium text-slate-300">Focus</label>
-          <input id="focusMinutesInput" type="number" min="1" max="120" required class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <label for="focusMinutesInput" class="mb-1 block text-xs font-medium text-slate-600">Focus</label>
+          <input id="focusMinutesInput" type="number" min="1" max="120" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500" />
         </div>
         <div>
-          <label for="shortMinutesInput" class="mb-1 block text-xs font-medium text-slate-300">Short Break</label>
-          <input id="shortMinutesInput" type="number" min="1" max="60" required class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <label for="shortMinutesInput" class="mb-1 block text-xs font-medium text-slate-600">Short Break</label>
+          <input id="shortMinutesInput" type="number" min="1" max="60" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500" />
         </div>
         <div>
-          <label for="longMinutesInput" class="mb-1 block text-xs font-medium text-slate-300">Long Break</label>
-          <input id="longMinutesInput" type="number" min="1" max="90" required class="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+          <label for="longMinutesInput" class="mb-1 block text-xs font-medium text-slate-600">Long Break</label>
+          <input id="longMinutesInput" type="number" min="1" max="90" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button id="cancelSettingsBtn" type="button" class="rounded-xl border border-slate-800 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400">Save</button>
+          <button id="cancelSettingsBtn" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-slate-900 hover:bg-indigo-400">Save</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-slate-700 bg-slate-900/95 px-4 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-200"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-slate-300 bg-white/95 px-4 py-2 text-xs font-medium text-slate-900 opacity-0 shadow-lg transition-opacity duration-200"></div>
 
   <script>
     (function () {
@@ -464,7 +477,7 @@
         taskCounter.textContent = `${doneCount} / ${state.tasks.length}`;
 
         if (state.tasks.length === 0) {
-          taskList.innerHTML = '<li class="rounded-xl border border-dashed border-slate-800 px-3 py-6 text-center text-xs text-slate-500">No tasks yet. Add one above!</li>';
+          taskList.innerHTML = '<li class="rounded-xl border border-dashed border-slate-200 px-3 py-6 text-center text-xs text-slate-400">No tasks yet. Add one above!</li>';
           return;
         }
 
@@ -475,7 +488,7 @@
           li.className = `group flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition cursor-pointer ${
             isActive
               ? 'border-indigo-500/60 bg-indigo-500/10'
-              : 'border-slate-800/80 bg-slate-950/60 hover:border-slate-700'
+              : 'border-slate-200/80 bg-slate-50/60 hover:border-slate-300'
           }`;
 
           const checkBtn = document.createElement('button');
@@ -483,7 +496,7 @@
           checkBtn.className = `flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs transition ${
             task.done
               ? 'border-emerald-500 bg-emerald-500 text-slate-950 font-bold'
-              : 'border-slate-600 text-transparent hover:border-indigo-400'
+              : 'border-slate-400 text-transparent hover:border-indigo-400'
           }`;
           checkBtn.textContent = '✓';
           checkBtn.setAttribute('aria-label', 'Toggle task completion');
@@ -497,17 +510,17 @@
           const titleWrap = document.createElement('div');
           titleWrap.className = 'min-w-0 flex-1';
           const titleEl = document.createElement('div');
-          titleEl.className = `truncate text-sm ${task.done ? 'line-through text-slate-500' : 'text-slate-100'}`;
+          titleEl.className = `truncate text-sm ${task.done ? 'line-through text-slate-400' : 'text-slate-800'}`;
           titleEl.textContent = task.title;
           titleWrap.appendChild(titleEl);
 
           const pomoBadge = document.createElement('span');
-          pomoBadge.className = 'shrink-0 rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[11px] font-medium text-slate-300 tabular-nums';
+          pomoBadge.className = 'shrink-0 rounded-md bg-slate-100/90 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 tabular-nums';
           pomoBadge.textContent = `🍅 ${task.pomodoros}`;
 
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'shrink-0 rounded-md p-1 text-xs text-slate-500 opacity-70 transition hover:bg-slate-800 hover:text-rose-400 hover:opacity-100';
+          delBtn.className = 'shrink-0 rounded-md p-1 text-xs text-slate-400 opacity-70 transition hover:bg-slate-100 hover:text-rose-400 hover:opacity-100';
           delBtn.textContent = '✕';
           delBtn.setAttribute('aria-label', 'Delete task');
           delBtn.addEventListener('click', (e) => {
@@ -541,8 +554,8 @@
           const active = btn.dataset.mode === state.mode;
           btn.className = `mode-btn rounded-lg px-2 py-2 text-xs sm:text-sm font-medium transition ${
             active
-              ? 'bg-slate-800 text-white shadow-sm'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'bg-slate-100 text-slate-900 shadow-sm'
+              : 'text-slate-500 hover:text-slate-700'
           }`;
         });
 
